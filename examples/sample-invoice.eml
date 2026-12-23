@@ -1,0 +1,21 @@
+From: billing@acme.example
+To: accounts@customer.example
+Subject: Invoice INV-2026-1042 from Acme Supplies
+Date: Mon, 02 Mar 2026 09:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Invoice number: INV-2026-1042
+Invoice date: 2 March 2026
+Due date: 1 April 2026
+
+Subtotal: $1,000.00
+Tax: $80.00
+Total due: $1,080.00
+
+Payment terms: Net 30. Questions: billing@acme.example or (555) 014-2200.
+
+Best regards,
+Acme billing
+Credit limit on this account: $5,000.00

@@ -1,0 +1,1124 @@
+{
+  "corpus_size": 120,
+  "corpus": "120 generated labelled documents, 20 per type (benchmarks/corpus.py); synthetic, self-authored",
+  "arms": {
+    "docintake": {
+      "classification_accuracy": 0.9833,
+      "classification_correct": 118,
+      "confusion": {
+        "other->invoice": 1,
+        "support_request->other": 1
+      },
+      "fields": {
+        "amount": {
+          "truth_present": 40,
+          "predicted": 38,
+          "correct": 37,
+          "precision": 0.9737,
+          "recall": 0.925,
+          "f1": 0.9487
+        },
+        "currency": {
+          "truth_present": 40,
+          "predicted": 37,
+          "correct": 37,
+          "precision": 1.0,
+          "recall": 0.925,
+          "f1": 0.961
+        },
+        "date": {
+          "truth_present": 119,
+          "predicted": 118,
+          "correct": 118,
+          "precision": 1.0,
+          "recall": 0.9916,
+          "f1": 0.9958
+        },
+        "due_date": {
+          "truth_present": 19,
+          "predicted": 19,
+          "correct": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_number": {
+          "truth_present": 19,
+          "predicted": 19,
+          "correct": 18,
+          "precision": 0.9474,
+          "recall": 0.9474,
+          "f1": 0.9474
+        },
+        "order_number": {
+          "truth_present": 39,
+          "predicted": 39,
+          "correct": 39,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tracking_number": {
+          "truth_present": 19,
+          "predicted": 19,
+          "correct": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ticket_id": {
+          "truth_present": 14,
+          "predicted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "routing": {
+        "auto_accepted": 86,
+        "auto_accept_clean": 86,
+        "precision": 1.0,
+        "coverage": 0.7167,
+        "needs_review": 34
+      },
+      "errors": [
+        {
+          "case": "invoice-05.eml",
+          "problems": [
+            "invoice_number 'INV-2025-9999' != 'INV-2026-1005'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-17.eml",
+          "problems": [
+            "amount None != 1200.0",
+            "currency None != 'USD'"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "missing required field: amount"
+          ]
+        },
+        {
+          "case": "invoice-19.pdf",
+          "problems": [
+            "amount 1.23 != 1234.56",
+            "currency None != 'EUR'"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "amount without currency"
+          ]
+        },
+        {
+          "case": "receipt-08.eml",
+          "problems": [
+            "amount None != 45.0",
+            "currency None != 'USD'"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "missing required field: amount"
+          ]
+        },
+        {
+          "case": "support-17.eml",
+          "problems": [
+            "type other != support_request"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "low classification confidence 0.35 for other"
+          ]
+        },
+        {
+          "case": "meeting-15.eml",
+          "problems": [
+            "date None != '2026-03-10'"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "missing required field: date"
+          ]
+        },
+        {
+          "case": "other-16.eml",
+          "problems": [
+            "type invoice != other"
+          ],
+          "routing": "needs_review",
+          "issues": [
+            "missing required field: amount",
+            "missing required field: invoice_number"
+          ]
+        }
+      ],
+      "latency": {
+        "mean_ms_per_doc": 1.6622,
+        "p95_ms_per_doc": 1.9881
+      }
+    },
+    "baseline": {
+      "classification_accuracy": 0.9333,
+      "classification_correct": 112,
+      "confusion": {
+        "meeting_invite->invoice": 1,
+        "other->invoice": 1,
+        "receipt->invoice": 1,
+        "shipping_notice->receipt": 1,
+        "support_request->invoice": 3,
+        "support_request->other": 1
+      },
+      "fields": {
+        "amount": {
+          "truth_present": 40,
+          "predicted": 13,
+          "correct": 2,
+          "precision": 0.1538,
+          "recall": 0.05,
+          "f1": 0.0755
+        },
+        "currency": {
+          "truth_present": 40,
+          "predicted": 13,
+          "correct": 13,
+          "precision": 1.0,
+          "recall": 0.325,
+          "f1": 0.4906
+        },
+        "date": {
+          "truth_present": 119,
+          "predicted": 82,
+          "correct": 56,
+          "precision": 0.6829,
+          "recall": 0.4706,
+          "f1": 0.5572
+        },
+        "due_date": {
+          "truth_present": 19,
+          "predicted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invoice_number": {
+          "truth_present": 19,
+          "predicted": 21,
+          "correct": 17,
+          "precision": 0.8095,
+          "recall": 0.8947,
+          "f1": 0.85
+        },
+        "order_number": {
+          "truth_present": 39,
+          "predicted": 19,
+          "correct": 19,
+          "precision": 1.0,
+          "recall": 0.4872,
+          "f1": 0.6552
+        },
+        "tracking_number": {
+          "truth_present": 19,
+          "predicted": 19,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ticket_id": {
+          "truth_present": 14,
+          "predicted": 11,
+          "correct": 11,
+          "precision": 1.0,
+          "recall": 0.7857,
+          "f1": 0.88
+        }
+      },
+      "routing": {
+        "auto_accepted": 120,
+        "auto_accept_clean": 109,
+        "precision": 0.9083,
+        "coverage": 1.0,
+        "needs_review": 0
+      },
+      "errors": [
+        {
+          "case": "invoice-00.eml",
+          "problems": [
+            "amount 120.0 != 129.6",
+            "due_date None != '2026-04-01'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-01.eml",
+          "problems": [
+            "amount None != 278.1",
+            "currency None != 'EUR'",
+            "date None != '2026-03-03'",
+            "due_date None != '2026-04-02'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-02.eml",
+          "problems": [
+            "amount None != 426.6",
+            "currency None != 'GBP'",
+            "date '2026-04-03' != '2026-03-04'",
+            "due_date None != '2026-04-03'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-03.pdf",
+          "problems": [
+            "amount 532.5 != 625.1",
+            "due_date None != '2026-04-04'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-04.eml",
+          "problems": [
+            "amount None != 723.6",
+            "currency None != 'EUR'",
+            "due_date None != '2026-04-05'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-05.eml",
+          "problems": [
+            "amount None != 872.1",
+            "currency None != 'GBP'",
+            "due_date None != '2026-04-06'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-06.eml",
+          "problems": [
+            "amount 945.0 != 1020.6",
+            "date None != '2026-03-08'",
+            "invoice_number None != '8806'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-07.pdf",
+          "problems": [
+            "amount None != 1169.1",
+            "currency None != 'EUR'",
+            "date '2026-04-08' != '2026-03-09'",
+            "due_date None != '2026-04-08'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-08.eml",
+          "problems": [
+            "amount None != 1317.6",
+            "currency None != 'GBP'",
+            "due_date None != '2026-04-09'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-09.eml",
+          "problems": [
+            "due_date None != '2026-03-06'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-10.eml",
+          "problems": [
+            "amount None != 1614.6",
+            "currency None != 'EUR'",
+            "due_date None != '2026-04-11'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-11.pdf",
+          "problems": [
+            "amount None != 1763.1",
+            "currency None != 'GBP'",
+            "date None != '2026-03-13'",
+            "due_date None != '2026-04-12'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-12.eml",
+          "problems": [
+            "amount 1770.0 != 1911.6",
+            "date '2026-04-13' != '2026-03-14'",
+            "due_date None != '2026-04-13'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-13.eml",
+          "problems": [
+            "amount None != 2500000.0",
+            "currency None != 'EUR'",
+            "due_date None != '2026-04-14'",
+            "invoice_number None != '8813'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-14.eml",
+          "problems": [
+            "amount None != 2208.6",
+            "currency None != 'GBP'",
+            "date '2026-16-03' != '2026-03-16'",
+            "due_date None != '2026-04-15'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-15.pdf",
+          "problems": [
+            "amount 2182.5 != -450.0",
+            "due_date None != '2026-04-16'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-16.eml",
+          "problems": [
+            "amount None != 2505.6",
+            "currency None != 'EUR'",
+            "date None != '2026-03-18'",
+            "due_date None != '2026-04-17'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-17.eml",
+          "problems": [
+            "amount None != 1200.0",
+            "currency None != 'USD'",
+            "date '2026-04-18' != '2026-03-19'",
+            "due_date None != '2026-04-18'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-18.eml",
+          "problems": [
+            "amount 2595.0 != 2802.6",
+            "due_date None != '2026-04-19'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "invoice-19.pdf",
+          "problems": [
+            "amount None != 1234.56",
+            "currency None != 'EUR'",
+            "date '2026-21-03' != '2026-03-21'",
+            "due_date None != '2026-04-20'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-00.eml",
+          "problems": [
+            "amount 18.0 != 19.44"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-01.pdf",
+          "problems": [
+            "amount None != 31.59",
+            "currency None != 'EUR'",
+            "date None != '2026-03-02'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-02.eml",
+          "problems": [
+            "amount None != 43.74",
+            "currency None != 'GBP'",
+            "date None != '2026-03-03'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-03.eml",
+          "problems": [
+            "amount 51.75 != 55.89"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-04.eml",
+          "problems": [
+            "amount None != 68.04",
+            "currency None != 'EUR'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-05.pdf",
+          "problems": [
+            "amount None != 80.19",
+            "currency None != 'GBP'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-06.eml",
+          "problems": [
+            "amount 85.5 != 92.34",
+            "date None != '2026-03-07'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-07.eml",
+          "problems": [
+            "amount None != 104.49",
+            "currency None != 'EUR'",
+            "date None != '2026-03-08'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-08.eml",
+          "problems": [
+            "amount None != 45.0",
+            "currency None != 'USD'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-09.pdf",
+          "problems": [
+            "amount 119.25 != 128.79"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-10.eml",
+          "problems": [
+            "type invoice != receipt",
+            "amount None != 140.94",
+            "currency None != 'EUR'",
+            "order_number None != 'ORD-70010'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-11.eml",
+          "problems": [
+            "amount None != 153.09",
+            "currency None != 'GBP'",
+            "date None != '2026-03-12'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-12.eml",
+          "problems": [
+            "date None != '2026-03-13'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-13.pdf",
+          "problems": [
+            "amount None != 177.39",
+            "currency None != 'EUR'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-14.eml",
+          "problems": [
+            "amount None != -189.54",
+            "currency None != 'GBP'",
+            "date '2026-15-03' != '2026-03-15'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-15.eml",
+          "problems": [
+            "amount 186.75 != 201.69"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-16.eml",
+          "problems": [
+            "amount None != 213.84",
+            "currency None != 'EUR'",
+            "date None != '2026-03-17'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-17.pdf",
+          "problems": [
+            "amount None != 225.99",
+            "currency None != 'GBP'",
+            "date None != '2026-03-18'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-02-duplicate.eml",
+          "problems": [
+            "amount None != 43.74",
+            "currency None != 'GBP'",
+            "date None != '2026-03-03'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "receipt-19.eml",
+          "problems": [
+            "amount None != 250.29",
+            "currency None != 'EUR'",
+            "date '2026-20-03' != '2026-03-20'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-01.eml",
+          "problems": [
+            "date None != '2026-03-03'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-02.eml",
+          "problems": [
+            "type invoice != support_request",
+            "date None != '2026-03-04'",
+            "ticket_id None != 'TKT-4002'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-06.eml",
+          "problems": [
+            "date None != '2026-03-08'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-07.eml",
+          "problems": [
+            "date None != '2026-03-09'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-08.eml",
+          "problems": [
+            "type invoice != support_request",
+            "ticket_id None != 'TKT-4008'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-11.eml",
+          "problems": [
+            "date None != '2026-03-13'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-12.eml",
+          "problems": [
+            "date None != '2026-03-14'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-14.eml",
+          "problems": [
+            "type invoice != support_request",
+            "date '2026-16-03' != '2026-03-16'",
+            "ticket_id None != 'TKT-4014'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-16.eml",
+          "problems": [
+            "date None != '2026-03-18'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-17.eml",
+          "problems": [
+            "type other != support_request",
+            "date None != '2026-03-19'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "support-19.eml",
+          "problems": [
+            "date '2026-21-03' != '2026-03-21'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-01.eml",
+          "problems": [
+            "date None != '2026-03-10'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-02.eml",
+          "problems": [
+            "date None != '2026-03-11'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-04.pdf",
+          "problems": [
+            "date '2026-13-03' != '2026-03-13'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-06.eml",
+          "problems": [
+            "date None != '2026-03-15'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-07.eml",
+          "problems": [
+            "type invoice != meeting_invite",
+            "date None != '2026-03-16'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-09.pdf",
+          "problems": [
+            "date '2026-18-03' != '2026-03-18'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-11.eml",
+          "problems": [
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-12.eml",
+          "problems": [
+            "date None != '2026-03-21'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-14.pdf",
+          "problems": [
+            "date '2026-23-03' != '2026-03-23'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-15.eml",
+          "problems": [
+            "date None != '2026-03-10'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-16.eml",
+          "problems": [
+            "date None != '2026-03-25'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-17.eml",
+          "problems": [
+            "date None != '2026-03-26'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "meeting-19.pdf",
+          "problems": [
+            "date '2026-28-03' != '2026-03-28'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-00.eml",
+          "problems": [
+            "order_number None != 'ORD-60000'",
+            "tracking_number 'ORD-60000' != '1Z999AA10123450000'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-01.eml",
+          "problems": [
+            "date '2026-03-07' != '2026-03-03'",
+            "order_number None != 'ORD-60001'",
+            "tracking_number 'ORD-60001' != 'TRK900001'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-02.pdf",
+          "problems": [
+            "date '2026-03-08' != '2026-03-04'",
+            "order_number None != 'ORD-60002'",
+            "tracking_number 'ORD-60002' != 'TRK900002'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-03.eml",
+          "problems": [
+            "order_number None != 'ORD-60003'",
+            "tracking_number 'ORD-60003' != '1Z999AA10123450003'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-04.eml",
+          "problems": [
+            "order_number None != 'ORD-60004'",
+            "tracking_number 'ORD-60004' != 'TRK900004'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-05.eml",
+          "problems": [
+            "type receipt != shipping_notice",
+            "tracking_number None != 'TRK900005'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-06.pdf",
+          "problems": [
+            "date '2026-03-12' != '2026-03-08'",
+            "order_number None != 'ORD-60006'",
+            "tracking_number 'ORD-60006' != '1Z999AA10123450006'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-07.eml",
+          "problems": [
+            "date '2026-13-03' != '2026-03-09'",
+            "order_number None != 'ORD-60007'",
+            "tracking_number 'ORD-60007' != 'TRK900007'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-08.eml",
+          "problems": [
+            "order_number None != 'ORD-60008'",
+            "tracking_number 'ORD-60008' != 'TRK900008'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-09.eml",
+          "problems": [
+            "order_number None != 'ORD-60009'",
+            "tracking_number 'ORD-60009' != '1Z999AA10123456784'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-10.pdf",
+          "problems": [
+            "order_number None != 'ORD-60010'",
+            "tracking_number 'ORD-60010' != 'TRK900010'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-11.eml",
+          "problems": [
+            "date '2026-03-17' != '2026-03-13'",
+            "order_number None != 'ORD-60011'",
+            "tracking_number 'ORD-60011' != 'TRK900011'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-12.eml",
+          "problems": [
+            "date '2026-18-03' != '2026-03-14'",
+            "order_number None != 'ORD-60012'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-13.eml",
+          "problems": [
+            "order_number None != 'ORD-60013'",
+            "tracking_number 'ORD-60013' != 'TRK900013'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-14.pdf",
+          "problems": [
+            "date '2026-16-03' != '2026-03-16'",
+            "order_number None != 'ORD-60014'",
+            "tracking_number 'ORD-60014' != 'TRK900014'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-15.eml",
+          "problems": [
+            "order_number None != 'ORD-60015'",
+            "tracking_number 'ORD-60015' != '1Z999AA10123450015'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-16.eml",
+          "problems": [
+            "date '2026-03-22' != '2026-03-18'",
+            "order_number None != 'ORD-60016'",
+            "tracking_number 'ORD-60016' != 'TRK900016'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-17.eml",
+          "problems": [
+            "date '2026-23-03' != '2026-03-19'",
+            "order_number None != 'ORD-60017'",
+            "tracking_number 'ORD-60017' != 'TRK900017'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-18.pdf",
+          "problems": [
+            "order_number None != 'ORD-60018'",
+            "tracking_number 'ORD-60018' != '1Z999AA10123450018'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "shipping-19.eml",
+          "problems": [
+            "date '2026-21-03' != '2026-03-21'",
+            "order_number None != 'ORD-60019'",
+            "tracking_number 'ORD-60019' != 'TRK900019'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-01.eml",
+          "problems": [
+            "date None != '2026-03-03'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-02.eml",
+          "problems": [
+            "date None != '2026-03-04'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-06.eml",
+          "problems": [
+            "date None != '2026-03-08'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-07.eml",
+          "problems": [
+            "date None != '2026-03-09'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-11.eml",
+          "problems": [
+            "date None != '2026-03-13'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-12.eml",
+          "problems": [
+            "date None != '2026-03-14'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-14.eml",
+          "problems": [
+            "date '2026-16-03' != '2026-03-16'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-16.eml",
+          "problems": [
+            "type invoice != other",
+            "date None != '2026-03-18'",
+            "auto-accepted an unclean document"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-17.eml",
+          "problems": [
+            "date None != '2026-03-19'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        },
+        {
+          "case": "other-19.eml",
+          "problems": [
+            "date '2026-21-03' != '2026-03-21'"
+          ],
+          "routing": "auto_accept",
+          "issues": []
+        }
+      ],
+      "latency": {
+        "mean_ms_per_doc": 1.0328,
+        "p95_ms_per_doc": 1.3352
+      }
+    }
+  }
+}
